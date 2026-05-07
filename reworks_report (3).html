@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Re:Works 受講生レポート｜営業トーク活用資料</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1D9E75;
+    --green-light: #E1F5EE;
+    --green-dark: #085041;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --coral: #D85A30;
+    --coral-light: #FAECE7;
+    --blue: #185FA5;
+    --blue-light: #E6F1FB;
+    --gray: #5F5E5A;
+    --gray-light: #F1EFE8;
+    --text: #2C2C2A;
+    --text-muted: #888780;
+    --border: rgba(0,0,0,0.1);
+    --bg: #FAFAF8;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  /* ヘッダー */
+  .hero {
+    background: var(--green-dark);
+    color: white;
+    padding: 60px 0 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 220px; height: 220px;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 14px;
+  }
+  .hero-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+  }
+
+  /* ナビゲーション */
+  .nav {
+    background: white;
+    border-bottom: 0.5px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .nav a {
+    padding: 14px 20px;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .nav a:hover, .nav a.active {
+    color: var(--green);
+    border-bottom-color: var(--green);
+  }
+
+  /* コンテンツ */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  section {
+    padding: 56px 0 40px;
+    border-bottom: 0.5px solid var(--border);
+  }
+  section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--green);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .section-desc {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 32px;
+  }
+
+  /* 満足度バナー */
+  .satisfaction-banner {
+    background: linear-gradient(135deg, var(--green-dark) 0%, #0F6E56 100%);
+    border-radius: 16px;
+    padding: 32px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 40px;
+    color: white;
+  }
+  .sat-main {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .sat-num {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 64px;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .sat-unit {
+    font-size: 18px;
+    color: rgba(255,255,255,0.7);
+  }
+  .sat-text {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+  }
+  .sat-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 220px;
+  }
+  .sat-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .sat-row-label { color: rgba(255,255,255,0.7); width: 120px; }
+  .sat-bar-wrap {
+    flex: 1;
+    background: rgba(255,255,255,0.15);
+    border-radius: 4px;
+    height: 6px;
+    overflow: hidden;
+  }
+  .sat-bar {
+    height: 100%;
+    background: rgba(255,255,255,0.8);
+    border-radius: 4px;
+  }
+  .sat-row-val { color: white; font-weight: 500; font-size: 12px; width: 28px; text-align: right; }
+
+  /* カードグリッド */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .card {
+    background: white;
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .card-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+  .card-num {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .card-label { font-size: 12px; color: var(--text-muted); }
+
+  /* 悩みカテゴリ */
+  .worry-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .worry-item {
+    background: white;
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .worry-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .worry-badge {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .worry-name { font-weight: 500; font-size: 15px; }
+  .worry-count {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .worry-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--gray-light);
+    color: var(--gray);
+  }
+
+  /* バーチャート */
+  .bar-chart { margin-bottom: 24px; }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .bar-label { font-size: 13px; width: 180px; flex-shrink: 0; line-height: 1.4; }
+  .bar-wrap {
+    flex: 1;
+    background: var(--gray-light);
+    border-radius: 4px;
+    height: 10px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--green);
+    transition: width 0.8s ease;
+  }
+  .bar-pct { font-size: 12px; color: var(--text-muted); width: 36px; text-align: right; }
+
+  /* 声カード */
+  .voice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .voice-card {
+    background: white;
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+  }
+  .voice-card::before {
+    content: '"';
+    position: absolute;
+    top: 12px; left: 16px;
+    font-size: 48px;
+    font-family: Georgia, serif;
+    color: var(--green-light);
+    line-height: 1;
+  }
+  .voice-text {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--text);
+    margin-top: 20px;
+    margin-bottom: 12px;
+  }
+  .voice-tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-weight: 500;
+  }
+
+  /* ポイントリスト */
+  .point-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .point-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: white;
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .point-num {
+    width: 28px; height: 28px;
+    background: var(--green);
+    border-radius: 6px;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .point-content { flex: 1; }
+  .point-title { font-weight: 500; font-size: 14px; margin-bottom: 4px; }
+  .point-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+  /* ターゲット */
+  .target-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .target-card {
+    background: white;
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+  }
+  .target-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+  .target-name { font-weight: 500; font-size: 13px; margin-bottom: 6px; }
+  .target-detail { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+
+  /* オフ会 */
+  .offkai-score {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .offkai-card {
+    flex: 1;
+    background: white;
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .offkai-name { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+  .offkai-score-num {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--green);
+    line-height: 1;
+  }
+  .offkai-max { font-size: 12px; color: var(--text-muted); }
+  .stars { color: #EF9F27; font-size: 16px; margin-top: 6px; letter-spacing: 2px; }
+
+  .offkai-voice {
+    background: white;
+    border-left: 3px solid var(--green);
+    border-radius: 0 10px 10px 0;
+    border-top: 0.5px solid var(--border);
+    border-right: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .offkai-voice-tag {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  /* 営業トーク */
+  .talk-card {
+    background: white;
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .talk-header {
+    background: var(--green-dark);
+    color: white;
+    padding: 12px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .talk-body {
+    padding: 18px 20px;
+  }
+  .talk-label { font-size: 11px; color: var(--text-muted); margin-bottom: 6px; font-weight: 500; }
+  .talk-quote {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text);
+    padding: 12px 16px;
+    background: var(--green-light);
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+  .talk-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    padding: 10px 14px;
+    background: var(--gray-light);
+    border-radius: 8px;
+  }
+
+  /* フッター */
+  footer {
+    background: white;
+    border-top: 0.5px solid var(--border);
+    padding: 30px 0;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 22px; }
+    .satisfaction-banner { flex-direction: column; }
+    .voice-grid { grid-template-columns: 1fr; }
+    .target-grid { grid-template-columns: 1fr 1fr; }
+    .offkai-score { flex-wrap: wrap; }
+    .offkai-card { min-width: 140px; }
+    .bar-label { width: 130px; font-size: 12px; }
+    .section-title { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="container">
+    <p class="hero-label">Sales Resource · Re:Works</p>
+    <h1>受講生アンケート レポート<br>営業トーク活用資料</h1>
+    <p class="hero-sub">卒業生アンケート・オフ会アンケートをもとに集計・分析</p>
+    <div style="margin-top:20px">
+      <a href="https://docs.google.com/spreadsheets/d/1WhTDz75N3qkDykftMDJrAHtRMtYfmbquS3Rgal_hAZM/edit?gid=2018787502#gid=2018787502" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.35);color:white;text-decoration:none;font-size:13px;padding:10px 20px;border-radius:8px;transition:background 0.2s">
+        📊 元データ（アンケート原票）を見る →
+      </a>
+    </div>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="nav-inner container">
+    <a href="#satisfaction" class="active">満足度</a>
+    <a href="#worries">入会前の悩み</a>
+    <a href="#reasons">選んだ理由</a>
+    <a href="#goodpoints">よかった点</a>
+    <a href="#targets">こんな人に</a>
+    <a href="#offkai">オフ会</a>
+    <a href="#talktips">営業トーク</a>
+  </div>
+</nav>
+
+<!-- 満足度 -->
+<section id="satisfaction">
+  <div class="container">
+    <p class="section-label">Satisfaction</p>
+    <h2 class="section-title">講座満足度・概要</h2>
+    <p class="section-desc">卒業生アンケートおよびオフ会アンケートをもとに集計</p>
+
+    <!-- 講座満足度 -->
+    <p style="font-size:13px;font-weight:500;color:var(--text-muted);margin-bottom:10px">📋 講座満足度（卒業生アンケート 171件）</p>
+    <div class="satisfaction-banner" style="margin-bottom:20px">
+      <div>
+        <div class="sat-main">
+          <span class="sat-num">4.84</span>
+          <span class="sat-unit">/ 5</span>
+        </div>
+        <p class="sat-text">講座満足度平均<br>（卒業生アンケート 171件）</p>
+      </div>
+      <div class="sat-detail">
+        <div class="sat-row">
+          <span class="sat-row-label">5：満足</span>
+          <div class="sat-bar-wrap"><div class="sat-bar" style="width:85%"></div></div>
+          <span class="sat-row-val">85%</span>
+        </div>
+        <div class="sat-row">
+          <span class="sat-row-label">4：やや満足</span>
+          <div class="sat-bar-wrap"><div class="sat-bar" style="width:14%"></div></div>
+          <span class="sat-row-val">14%</span>
+        </div>
+        <div class="sat-row">
+          <span class="sat-row-label">3以下</span>
+          <div class="sat-bar-wrap"><div class="sat-bar" style="width:1%"></div></div>
+          <span class="sat-row-val">1%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- オフ会満足度 -->
+    <p style="font-size:13px;font-weight:500;color:var(--text-muted);margin-bottom:10px">🎉 オフ会満足度（アンケート回答分・一部）</p>
+    <div class="satisfaction-banner">
+      <div>
+        <div class="sat-main">
+          <span class="sat-num">4.85</span>
+          <span class="sat-unit">/ 5</span>
+        </div>
+        <p class="sat-text">オフ会満足度平均<br>（3回合算 / アンケート回答分のみ）</p>
+      </div>
+      <div class="sat-detail">
+        <div class="sat-row">
+          <span class="sat-row-label">5点（大変満足）</span>
+          <div class="sat-bar-wrap"><div class="sat-bar" style="width:85%"></div></div>
+          <span class="sat-row-val">85%</span>
+        </div>
+        <div class="sat-row">
+          <span class="sat-row-label">4点（満足）</span>
+          <div class="sat-bar-wrap"><div class="sat-bar" style="width:15%"></div></div>
+          <span class="sat-row-val">15%</span>
+        </div>
+        <div class="sat-row">
+          <span class="sat-row-label">3点以下</span>
+          <div class="sat-bar-wrap"><div class="sat-bar" style="width:0%"></div></div>
+          <span class="sat-row-val">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-grid" style="margin-top:24px">
+      <div class="card">
+        <div class="card-icon" style="background:#E1F5EE">📝</div>
+        <div class="card-num" style="color:var(--green-dark)">171件</div>
+        <div class="card-label">卒業生アンケート回答数</div>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#FAEEDA">🎉</div>
+        <div class="card-num" style="color:var(--amber)">3回以上</div>
+        <div class="card-label">オフ会開催（クリスマス・作業・1周年 ほか）</div>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#FAECE7">⭐</div>
+        <div class="card-num" style="color:var(--coral)">4.84</div>
+        <div class="card-label">講座満足度平均（5点満点）</div>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#E6F1FB">💬</div>
+        <div class="card-num" style="color:var(--blue)">0件</div>
+        <div class="card-label">3点以下の評価（全オフ会）</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 入会前の悩み -->
+<section id="worries">
+  <div class="container">
+    <p class="section-label">Pain Points</p>
+    <h2 class="section-title">入会前はどんなことに悩んでいた？</h2>
+    <p class="section-desc">アンケートの回答を分類・集計。主に以下の5つに集約される</p>
+
+    <div class="worry-grid">
+      <div class="worry-item">
+        <div class="worry-header">
+          <div class="worry-badge" style="background:var(--green-light);color:var(--green-dark)">1位</div>
+          <div class="worry-name">収入・お金への不安</div>
+        </div>
+        <div class="worry-count">最多回答カテゴリ</div>
+        <div class="worry-tags">
+          <span class="tag">物価高・収入が足りない</span>
+          <span class="tag">育休・時短で収入減</span>
+          <span class="tag">将来の経済的不安</span>
+          <span class="tag">老後への備え</span>
+        </div>
+      </div>
+
+      <div class="worry-item">
+        <div class="worry-header">
+          <div class="worry-badge" style="background:var(--amber-light);color:var(--amber)">2位</div>
+          <div class="worry-name">働き方を変えたい</div>
+        </div>
+        <div class="worry-count">在宅・時間の自由を求める声が多数</div>
+        <div class="worry-tags">
+          <span class="tag">出社・通勤がつらい</span>
+          <span class="tag">子育てと仕事の両立</span>
+          <span class="tag">体力的に今の仕事が続けられない</span>
+          <span class="tag">フリーランスになりたい</span>
+        </div>
+      </div>
+
+      <div class="worry-item">
+        <div class="worry-header">
+          <div class="worry-badge" style="background:var(--coral-light);color:var(--coral)">3位</div>
+          <div class="worry-name">何をすればいいかわからない</div>
+        </div>
+        <div class="worry-count">副業未経験・行動できなかった方</div>
+        <div class="worry-tags">
+          <span class="tag">スキルゼロで何から始めれば</span>
+          <span class="tag">副業に踏み出せない</span>
+          <span class="tag">独学で挫折した経験あり</span>
+        </div>
+      </div>
+
+      <div class="worry-item">
+        <div class="worry-header">
+          <div class="worry-badge" style="background:var(--blue-light);color:var(--blue)">4位</div>
+          <div class="worry-name">継続・モチベーション維持</div>
+        </div>
+        <div class="worry-count">三日坊主・一人では続かない</div>
+        <div class="worry-tags">
+          <span class="tag">飽き性で何も続かない</span>
+          <span class="tag">過去の講座で挫折</span>
+          <span class="tag">一緒に頑張れる仲間がいない</span>
+        </div>
+      </div>
+
+      <div class="worry-item">
+        <div class="worry-header">
+          <div class="worry-badge" style="background:var(--gray-light);color:var(--gray)">5位</div>
+          <div class="worry-name">スクールへの不信感・不安</div>
+        </div>
+        <div class="worry-count">「詐欺では？」という疑念からスタート</div>
+        <div class="worry-tags">
+          <span class="tag">SNS系スクールへの不信感</span>
+          <span class="tag">本当に稼げるの？</span>
+          <span class="tag">お金がもったいない</span>
+        </div>
+      </div>
+    </div>
+
+    <p style="font-size:13px;font-weight:500;color:var(--text);margin:28px 0 12px">📣 受講生の声（原文）</p>
+    <div class="offkai-voice">「物価上昇が激しく本業１本では将来が不安で、仕事後の3〜4時間も自身のスキルアップや副業に活用したいけど、『何のスキルも無い自分でも安定して月5万円稼げる、再現性のある副業はあるのか？』『自己投資したいけどモチベーションをキープできるのか？』と不安でした。走り出したいけど、何からしたら良いかわからず一歩踏み出せない…そんな状況でした。」<div class="offkai-voice-tag">— 卒業生アンケートより</div></div>
+    <div class="offkai-voice">「育休から復職する際に時短勤務を選んだため、フルタイムで働いていた時より9万円も収入が下がってしまいました。子どもが生まれて出費は増える一方なのに、収入が減って生活にゆとりがなくなってしまいました。」<div class="offkai-voice-tag">— 卒業生アンケートより</div></div>
+    <div class="offkai-voice">「本業の看護師として、これからもずっと働いて行くとなると体力的、精神的に辛い日が来そうで、働き方を変えて本業を減らし、子供との時間を作りたいと思っていた。」<div class="offkai-voice-tag">— 卒業生アンケートより</div></div>
+    <div class="offkai-voice">「人間関係で疲れてしまうことが多く、在宅でできる仕事をしたいと思っていて、他のSNS運用スクールに通ったことがありましたが、自分に自信がなく挫折してしまい、切り抜きにも挑戦しましたがなかなか収益化に繋がらず悩んでいました。」<div class="offkai-voice-tag">— 卒業生アンケートより</div></div>
+    <div class="offkai-voice">「離婚した直後、貯蓄も老後の備えも０スタートという状況で、いかにして資産を増やすか、老後に備えるかに悩んでいました。本業の収入を上げるためにスキルアップしたいと考えており、学びのための自己投資金があったらいいな、また資産形成のための投資に回せるお金が増えたらいいなと考えていました。」<div class="offkai-voice-tag">— 卒業生アンケートより</div></div>
+    <div class="offkai-voice">「育休明けも会社員として働き続けることに、不安を感じていました。出社必須の会社だったため、仕事と育児の両立ができる自信がなく、在宅で安定した収益を得られる仕事を探していました。」<div class="offkai-voice-tag">— 卒業生アンケートより</div></div>
+    <div class="offkai-voice">「正社員として働いていましたが、時間にもお金にも余裕がなく、このままでいいのか悩んでいました。特別なスキルもなく、自分に何ができるのか分からずもやもやしていました。」<div class="offkai-voice-tag">— 卒業生アンケートより</div></div>
+    <div class="offkai-voice">「寂しがりやの愛犬にフルタイム勤務のお留守番をさせるのは可哀想なので、在宅でもできる仕事はないのだろうかと悩んでいました。ただ、雇用されるのではなく自分が求める働き方で、時間に縛られることなく何かできないだろうかということも常に考えていました。」<div class="offkai-voice-tag">— 卒業生アンケートより</div></div>
+  </div>
+</section>
+
+<!-- SNS運用代行を選んだ理由 -->
+<section id="reasons">
+  <div class="container">
+    <p class="section-label">Decision Factors</p>
+    <h2 class="section-title">数ある副業からSNS運用代行を選んだ理由</h2>
+    <p class="section-desc">アンケート回答から頻出キーワードを集計</p>
+
+    <div class="bar-chart">
+      <div class="bar-row">
+        <div class="bar-label">在宅・スマホで始められる</div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:92%"></div></div>
+        <div class="bar-pct">92%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">需要がある・将来性を感じた</div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:75%"></div></div>
+        <div class="bar-pct">75%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">表に出ない「裏方」の仕事</div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:68%"></div></div>
+        <div class="bar-pct">68%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">初期投資が少ない</div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:62%"></div></div>
+        <div class="bar-pct">62%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">SNSが好き・日常的に見ている</div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:58%"></div></div>
+        <div class="bar-pct">58%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">いっせいさんのYouTubeを見て</div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:52%"></div></div>
+        <div class="bar-pct">52%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">収益化が早い・再現性がある</div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:45%"></div></div>
+        <div class="bar-pct">45%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">本業のスキルを活かせる</div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:32%"></div></div>
+        <div class="bar-pct">32%</div>
+      </div>
+    </div>
+
+    <div class="voice-grid">
+      <div class="voice-card">
+        <p class="voice-text">「インフルエンサーになることに興味は無く、顔出しもしたくなかったので、運用代行という仕事を知ったとき、これだ！と思いました。」</p>
+        <span class="voice-tag">裏方の仕事</span>
+      </div>
+      <div class="voice-card">
+        <p class="voice-text">「SNSの需要が増え、これからSNSに関する仕事が増えていくことに納得ができ、隙間時間にスマホ一つで始められるという点が一番でした。」</p>
+        <span class="voice-tag">将来性・手軽さ</span>
+      </div>
+      <div class="voice-card">
+        <p class="voice-text">「SNSにはもともと興味はありましたが、キラキラした"今どきの仕事"というイメージで、自分には縁がないと感じていました。でも『裏方のお仕事がある』と知って、これなら自分でも楽しみながらできそう！と直感で思いました。スマホで操作でき、隙間時間で始められるのも魅力でした。」</p>
+        <span class="voice-tag">裏方・スマホ完結</span>
+      </div>
+      <div class="voice-card">
+        <p class="voice-text">「ショート動画を活用したマーケティングを企業が積極的に取り入れている背景もあり、SNS運用代行の需要が高まっていること、収益化のために必要な20%の知識を身につければSNS初心者でも収益化ができることを知り、一歩踏み出す勇気をもらえました。」</p>
+        <span class="voice-tag">市場の需要・再現性</span>
+      </div>
+      <div class="voice-card">
+        <p class="voice-text">「今の時代にあったSNSの仕事がしたいと思ってはいたものの、自分のアカウントでの発信はしたいとは思っていなかった。たまたま見たいっせいさんのYouTubeでSNS運用代行ということを知り、発信者の裏方のような仕事の在り方が、自分が今まで仕事をする上で大切にしてきた考え方に似ていると思ったからです。」</p>
+        <span class="voice-tag">YouTubeがきっかけ</span>
+      </div>
+      <div class="voice-card">
+        <p class="voice-text">「もともと自身のアカウントで発信をしており、マネタイズはできていましたが、それだけに依存している状態もリスクだと感じたため、これまで培ったSNS運用のスキルを活かして複数の収入の柱を持ちたいと考えたからです。」</p>
+        <span class="voice-tag">既存スキルを活かす</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 講座でよかった点 -->
+<section id="goodpoints">
+  <div class="container">
+    <p class="section-label">Strong Points</p>
+    <h2 class="section-title">講座でよかった点 TOP5</h2>
+    <p class="section-desc">複数の回答で共通して挙がったポイントを整理</p>
+
+    <div class="point-list">
+      <div class="point-item">
+        <div class="point-num">1</div>
+        <div class="point-content">
+          <div class="point-title">講師のフィードバックが丁寧・温かい</div>
+          <div class="point-desc">添削は動画・音声形式で届き、「まず褒めてから改善点を伝える」スタイルが好評。心が折れそうな時も続けられた、という声が多数。</div>
+        </div>
+      </div>
+      <div class="point-item">
+        <div class="point-num">2</div>
+        <div class="point-content">
+          <div class="point-title">40日間の「習慣化」が自然にできる仕組み</div>
+          <div class="point-desc">毎日20時のLINE通知、課題を提出しないと次に進めないシステムが、三日坊主でも続けられる環境をつくる。</div>
+        </div>
+      </div>
+      <div class="point-item">
+        <div class="point-num">3</div>
+        <div class="point-content">
+          <div class="point-title">仲間の存在・横のつながり</div>
+          <div class="point-desc">同期の課題やアウトプットがDiscordで見られ、「一人じゃない」という感覚が維持できる。オフ会でリアルな交流も。</div>
+        </div>
+      </div>
+      <div class="point-item">
+        <div class="point-num">4</div>
+        <div class="point-content">
+          <div class="point-title">マインドから整える構成</div>
+          <div class="point-desc">スキルだけでなく、ビジネスマインドを最初に学べる。「主体的に動かない限り結果は出ない」という言葉が転機になったという声も。</div>
+        </div>
+      </div>
+      <div class="point-item">
+        <div class="point-num">5</div>
+        <div class="point-content">
+          <div class="point-title">質問しやすい環境・24時間以内の返信</div>
+          <div class="point-desc">質問会・Discord・個別面談など複数の相談窓口が用意されており、不安をためずに進められると評価が高い。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="voice-grid">
+      <div class="voice-card">
+        <p class="voice-text">「3日坊主で継続が苦手だった私が3ヶ月経った今でも毎日副業に取り組む習慣が続き、月の売上3万円の実績も出せたのはこの仕組みのおかげです。」</p>
+        <span class="voice-tag">習慣化の仕組み</span>
+      </div>
+      <div class="voice-card">
+        <p class="voice-text">「丁寧で的確な添削があったことや講師陣の講座生に対する熱意を感じられたことで、自信を持って進められた。また、実際に運営陣や講座生とも交流できた事が安心材料になり良かった。」</p>
+        <span class="voice-tag">講師の熱量</span>
+      </div>
+      <div class="voice-card">
+        <p class="voice-text">「過去にいくつかオンラインスクールを受講し、どれも続かなかった自分が続けられた仕組みづくりに感動しました！まず毎日決まった時間にライン通知が来ることで作業することがルーティン化しました。また、他の受講生のアウトプットや作品を見れることで、新たな気づきや自分の得意不得意を分析できたことが良かったです。一人で進めているという感じはなく、みんなで一緒に頑張っているという体感がありました。」</p>
+        <span class="voice-tag">継続できる設計</span>
+      </div>
+      <div class="voice-card">
+        <p class="voice-text">「リワークスは『スキルを教える場所』というのはもちろん、行き詰まった時に"前を向かせる言葉"をちゃんとくれる場所でした。むっぴさんのラジオやいっせいさんの講義は、ただのノウハウ共有ではなく、『今の自分の状態を分かってくれている』と感じられる言葉が多く、手が止まった時・自信がなくなった時に、何度も背中を押してもらいました。」</p>
+        <span class="voice-tag">マインド面のサポート</span>
+      </div>
+      <div class="voice-card">
+        <p class="voice-text">「毎日課題があり気力体力ともにとても大変だった反面、ダラける暇を与えられなかったことで、最後まで続けることが出来るプログラムだった。添削や質問回答の際、講師お二人が絶対に否定する言葉を使わずに、少しでもきちんと前向きに褒めて下さっていたのが本当に有り難かった。リワークスに入会して本当によかった。」</p>
+        <span class="voice-tag">否定しない指導スタイル</span>
+      </div>
+      <div class="voice-card">
+        <p class="voice-text">「あまり発信をする方ではありませんでしたが、他の講座生さん、頼もしい講師陣や運営方の存在がとても心強かったです。過去には『黙々と1人でこなす』『アウトプットほぼ無し』というスクールに在籍してきたことがあり、メンタル的な負担感や閉塞感が強く体調を崩してしまいましたが、当講座の方がスケジュールも厳しくハードルは高かったにも関わらず、振り返るととても楽しかったな、いい汗かいたな、という感じです。」</p>
+        <span class="voice-tag">他スクールとの違い</span>
+      </div>
+      <div class="voice-card">
+        <p class="voice-text">「1人じゃない感じを強く感じられた。添削やスタンプでのエール、朝活部屋全てみんなも頑張ってる！講師の方々に見守られている感があり、サボってたらどこかで見られているような（笑）感じがしていました。途中家族の体調不良や引越しの準備などで限界になった時もケア面談で立て直し方を相談させていただき、ギリギリの卒業ですが、1人だと絶対途中で放り出していたと思います。感謝しかありません。」</p>
+        <span class="voice-tag">ケア面談・サポート</span>
+      </div>
+      <div class="voice-card">
+        <p class="voice-text">「朝活チャットのおかげで生活習慣が変わり、継続して勉強でき、とても充実した40日間を過ごすことができました。また、丁寧なFBで知識・スキル共に0だった私でも自信を持って案件が応募に取り組むことができました。現在クラウドワークスで何件か案件に取り組んでいますが、クライアント様にこんなに丁寧で迅速な対応初めてですと驚いていただいたりお褒めの言葉をいただく機会も多いです。」</p>
+        <span class="voice-tag">卒業後の実績</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- こんな人に -->
+<section id="targets">
+  <div class="container">
+    <p class="section-label">Target</p>
+    <h2 class="section-title">こんな人にRe:Worksをおすすめしたい</h2>
+    <p class="section-desc">受講生が「おすすめしたい人」として挙げたプロフィールを整理</p>
+
+    <div class="target-grid">
+      <div class="target-card">
+        <div class="target-icon">👶</div>
+        <div class="target-name">育休中・子育て中のママ</div>
+        <div class="target-detail">隙間時間・在宅でできる点が刺さる。スマホ一台で始められる安心感</div>
+      </div>
+      <div class="target-card">
+        <div class="target-icon">💼</div>
+        <div class="target-name">副業を探している会社員</div>
+        <div class="target-detail">「何から始めればいいかわからない」という方に特に刺さる</div>
+      </div>
+      <div class="target-card">
+        <div class="target-icon">🏥</div>
+        <div class="target-name">看護師・介護職など体力職</div>
+        <div class="target-detail">「体力的に一生続けられない」という不安を持つ方に響く</div>
+      </div>
+      <div class="target-card">
+        <div class="target-icon">🐾</div>
+        <div class="target-name">ペット・家族のために在宅を希望</div>
+        <div class="target-detail">愛犬・愛猫とずっと一緒にいたい、子供のそばにいたいという方</div>
+      </div>
+      <div class="target-card">
+        <div class="target-icon">📱</div>
+        <div class="target-name">SNS好き・見る専の方</div>
+        <div class="target-detail">「見るだけだったのに仕事になった」という事例が響く</div>
+      </div>
+      <div class="target-card">
+        <div class="target-icon">🔁</div>
+        <div class="target-name">過去に挫折経験のある方</div>
+        <div class="target-detail">「別のスクールで挫折したけどここで卒業できた」という声が多い</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- オフ会 -->
+<section id="offkai">
+  <div class="container">
+    <p class="section-label">Offline Events</p>
+    <h2 class="section-title">オフ会の感想・満足度</h2>
+    <p class="section-desc">クリスマスオフ会 / 作業オフ会 / 1周年オフ会の合算</p>
+
+    <p style="font-size:12px;color:var(--text-muted);background:var(--gray-light);padding:8px 14px;border-radius:8px;margin-bottom:16px">※ 以下はアンケートに回答いただいた方の集計です。参加者全員の回答ではありません。</p>
+    <div class="offkai-score">
+      <div class="offkai-card">
+        <div class="offkai-name">🎄 クリスマスオフ会</div>
+        <div class="offkai-score-num">4.82</div>
+        <div class="offkai-max">/ 5点（回答11件）</div>
+        <div class="stars">★★★★★</div>
+      </div>
+      <div class="offkai-card">
+        <div class="offkai-name">☕ 作業オフ会</div>
+        <div class="offkai-score-num">4.90</div>
+        <div class="offkai-max">/ 5点（回答10件）</div>
+        <div class="stars">★★★★★</div>
+      </div>
+      <div class="offkai-card">
+        <div class="offkai-name">🎉 1周年オフ会</div>
+        <div class="offkai-score-num">4.83</div>
+        <div class="offkai-max">/ 5点（回答12件）</div>
+        <div class="stars">★★★★★</div>
+      </div>
+    </div>
+
+    <p style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:12px">📣 クリスマスオフ会の声</p>
+    <div class="offkai-voice">「サロン生インタビューがとても勉強になりました！yukariさんの仕事に対する向き合い方や、たくとさんによるクライアント目線での評価・アドバイスを具体的に聞くことができ、実務に直結する学びが多い時間でした。特にyukariさんの『なぜそうするのか』を深掘りし、意図を言語化する姿勢が印象的で、日頃の仕事やリサーチの際にも意識していきたいと感じました。」<div class="offkai-voice-tag">— クリスマスオフ会 参加者より（5点）</div></div>
+    <div class="offkai-voice">「これまで質問会へも参加したことがなく、初めてのオフ会ということもあり、とても緊張していました。でも実際に講師・講座生の皆様とお会いしリアルな声を聞くことができて、大変参考になることばかりでした。"一緒に頑張る仲間がちゃんと居る"という事を実感出来たので、これからもモチベーションを高く頑張ろうという気持ちになれた有意義な時間でした。」<div class="offkai-voice-tag">— クリスマスオフ会 参加者より（5点）</div></div>
+    <div class="offkai-voice">「初めてオフ会に参加させていただきましたが、皆さん優しくて、いろいろお話しも聞けて楽しい時間でした。今の自分と近い収益の方ともお話しできて、『頑張ろう！』と声を掛け合えたことで、モチベーションが上がりました。スタートしてすぐ、いっせいさんが隣に座られて声をかけていただいたのですが、ちょっと焦りました（笑）でも、現状をご相談させてもらえてよかったです。」<div class="offkai-voice-tag">— クリスマスオフ会 参加者より（5点）</div></div>
+    <div class="offkai-voice">「先日の質問会でいっせいさんが『オフ会の1分1秒時間を無駄にしないほうが良い』とおっしゃってたので質問を沢山考えて行き、講師の方々に直接聞けて学びになりました✨サロン生同士でも同じ悩みがあったり解決法や経験談など話せたのでとても濃い時間でした！！」<div class="offkai-voice-tag">— クリスマスオフ会 参加者より（5点）</div></div>
+    <div class="offkai-voice">「リワークス生と働き方や現状について色々な情報を共有できました！講師の皆様にも相談やアドバイスを直接対応いただけてとても有意義な時間になりました。」<div class="offkai-voice-tag">— クリスマスオフ会 参加者より（5点）</div></div>
+
+    <p style="font-size:13px;font-weight:500;color:var(--text);margin:24px 0 12px">📣 作業オフ会の声</p>
+    <div class="offkai-voice">「サロン生、講座生のみなさんと対面でお話しできて元気がでましたし、運営の皆様にも温かく迎えていただき安心して過ごすことができました！時間が限られる中みこさんにも細かい相談にのっていただき、とても励みになりました。」<div class="offkai-voice-tag">— 作業オフ会 参加者より（5点）</div></div>
+    <div class="offkai-voice">「サロン生や運営の方々と話せて今までの漠然とした不安などが払拭できたことが大きかったです。また実際にアウトプットなども見てもらえてモチベが回復しました！初めての参加で来るのが正直怖かったし来てみて場違いだったかも？と思ったのですが沢山お話しできてめっっっちゃ来て良かったと思えました。」<div class="offkai-voice-tag">— 作業オフ会 参加者より（5点）</div></div>
+    <div class="offkai-voice">「みこさん、らいさん、のぞみさんに直接お会いでき、サロン生の方のお話も聞くことが出来て刺激になりました！こう言った会に参加するのが初めてだったので、本当にサロン生の方っているんだ、案件獲得している人がいるんだと勇気をもらいました！」<div class="offkai-voice-tag">— 作業オフ会 参加者より（5点）</div></div>
+    <div class="offkai-voice">「たくさんの方とお話ができ、一緒にお仕事したいという方もいらっしゃって充実した時間でした！3時間はやいですね……！物足りない気持ちです。」<div class="offkai-voice-tag">— 作業オフ会 参加者より（5点）</div></div>
+
+    <p style="font-size:13px;font-weight:500;color:var(--text);margin:24px 0 12px">📣 1周年オフ会の声</p>
+    <div class="offkai-voice">「オフ会だからこそカジュアル且つフレキシブルに色んなフェーズの方とリアルなお話が出来、自分の現在地、そしてマイルストーンが明確化されたから。また業界についてまだまだ分からないことを先輩方にたくさん質問できたこと。一言ではお伝え出来ないくらい、参加したからこそ得られたことがたくさんありましたが、一番はモチベーションが上がったことだと思います！」<div class="offkai-voice-tag">— 1周年オフ会 参加者より（5点）</div></div>
+    <div class="offkai-voice">「講師の方々へ質問できたことはもちろんのこと、今まで質問会や勉強会等オンライン上で存在は知ってたけど、話したことなかった、というサロン生の方と交流ができたのが、すごく嬉しかったです。大前提、ものすごく楽しかったです！学びもたくさんあって、けどしっかり楽しいオフ会って最強だなと思いました。」<div class="offkai-voice-tag">— 1周年オフ会 参加者より（5点）</div></div>
+    <div class="offkai-voice">「いっせいさんとらいさんの勉強会もとてもタメになりましたし、講師の皆様、グループミーティングで話した講座生、顔なじみのサロン生、初めて話すサロン生、いろんな方と交流ができて、とても楽しい会でした！また、表彰の貴重な3枠のうちの1人に選んでいただき、本当にありがとうございました。キーホルダーは歴代集めてコンプリートして、老後に『あの時の自分、頑張ったなあ』と眺めたいと思います！」<div class="offkai-voice-tag">— 1周年オフ会 参加者より（5点）</div></div>
+    <div class="offkai-voice">「実際に受講後に、具体的なロールモデルの方とお話をすることができたことです。案件の獲得→単価交渉等行い次のステージの実績になるものを意識して、取捨選択する事、そしてまずは、キャパを気にせずに応募を沢山して経験を積むということ。経験を積むためにも媒体を変えてチャレンジしていくのが大事。勉強会にてリアルなディレクター目線の対談が良かったです！初めて参加でも暖かい雰囲気で居心地の楽しかったですし、また参加してモチベ上げて行きたいです！」<div class="offkai-voice-tag">— 1周年オフ会 参加者より（5点）</div></div>
+    <div class="offkai-voice">「いっせいさんとらいさんの対談にて、仕事や勉強で意識すべき姿勢を学ぶことができたため。講師の方が積極的に話しかけてくださったり、何気ない質問にも親身にお答えしてくださり、心が温かくなりました。気になっていた同期の方とお会いして、自分も諦めずに頑張ろう、と刺激になりました。」<div class="offkai-voice-tag">— 1周年オフ会 参加者より（5点）</div></div>
+  </div>
+</section>
+
+<!-- 営業トークのヒント -->
+<section id="talktips">
+  <div class="container">
+    <p class="section-label">Sales Tips</p>
+    <h2 class="section-title">営業トークに使えるシナリオ集</h2>
+    <p class="section-desc">受講生の声をもとに構築した、会話の入り口と切り返し例</p>
+
+    <div class="talk-card">
+      <div class="talk-header">💰 「お金が心配」という方への切り口</div>
+      <div class="talk-body">
+        <div class="talk-label">実際の受講生の声</div>
+        <div class="talk-quote">「育休から復職する際に時短勤務を選んだため、フルタイムで働いていた時より9万円も収入が下がってしまいました。子どもが生まれて出費は増える一方なのに…」</div>
+        <div class="talk-hint">💡 <strong>トークのヒント：</strong>「実は同じように収入が下がって悩んでいた方が、Re:Worksで月5万円の副収入を得るようになった実例があります。スマホ一台・隙間時間で始めた方が多いですよ。」</div>
+      </div>
+    </div>
+
+    <div class="talk-card">
+      <div class="talk-header">🏠 「在宅で働きたい」という方への切り口</div>
+      <div class="talk-body">
+        <div class="talk-label">実際の受講生の声</div>
+        <div class="talk-quote">「看護師として働いており、これからもずっと働いて行くとなると体力的、精神的に辛い日が来そうで、働き方を変えて本業を減らし、子供との時間を作りたいと思っていた。」</div>
+        <div class="talk-hint">💡 <strong>トークのヒント：</strong>「看護師さんや介護職の方が、在宅副業に切り替えた事例が複数あります。スキルを身につければ、本業を続けながら選択肢を増やせるんです。」</div>
+      </div>
+    </div>
+
+    <div class="talk-card">
+      <div class="talk-header">🤔 「続けられるか不安」という方への切り口</div>
+      <div class="talk-body">
+        <div class="talk-label">実際の受講生の声</div>
+        <div class="talk-quote">「過去にいくつかオンラインスクールを受講し、どれも続かなかった自分が続けられた仕組みづくりに感動しました！まず毎日決まった時間にLINE通知が来ることで作業することがルーティン化しました。」</div>
+        <div class="talk-hint">💡 <strong>トークのヒント：</strong>「Re:Worksは『続かない人が続けられる仕組み』が設計されています。実際に三日坊主だった受講生が40日完走した例がたくさんありますよ。」</div>
+      </div>
+    </div>
+
+    <div class="talk-card">
+      <div class="talk-header">😤 「スクールは怪しい」という方への切り口</div>
+      <div class="talk-body">
+        <div class="talk-label">実際の受講生の声</div>
+        <div class="talk-quote">「SNS系のスクールは『詐欺なんじゃないか』と不安に思っていた一人でした。でもRe:Worksは、実践的なスキルがしっかりと身につき、講師の方々のサポートもとても手厚く、安心して取り組むことができました。」</div>
+        <div class="talk-hint">💡 <strong>トークのヒント：</strong>「実は私も同じ疑問を持ったお客様から言われることがあります。でも卒業生の満足度はほぼ5点満点。不信感を持ってスタートした方が、一番熱烈なファンになるケースが多いんです。」</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Re:Works 受講生アンケートレポート｜営業トーク活用資料</p>
+    <p style="margin-top:6px;font-size:11px">本資料は卒業生アンケートおよびオフ会アンケートをもとに作成しています。</p>
+    <p style="margin-top:10px;font-size:12px">
+      📊 元データ（アンケート原票）：
+      <a href="https://docs.google.com/spreadsheets/d/1WhTDz75N3qkDykftMDJrAHtRMtYfmbquS3Rgal_hAZM/edit?gid=2018787502#gid=2018787502" target="_blank" style="color:var(--green);text-decoration:underline">共有用 満足度アンケート結果（Googleスプレッドシート）</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+  const navLinks = document.querySelectorAll('.nav a');
+  const sections = document.querySelectorAll('section[id]');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+
+  navLinks.forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      window.scrollTo({ top: target.offsetTop - 60, behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
